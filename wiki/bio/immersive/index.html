@@ -38,52 +38,56 @@
   }
 
   async function doSearch(query, current) {
-    var items;
     try {
       var pagefind = await loadPagefind();
       if (current !== revision) return;
       var search = await pagefind.search(query);
       if (current !== revision) return;
-      items = await Promise.all(search.results.slice(0, 10).map(function (match) { return match.data(); }));
+      var details = search.results.slice(0, 10).map(async function (match) {
+        try { return await match.data(); } catch { return null; }
+      });
+      var list = document.createElement("ul");
+      list.className = "search-result-list";
+      for (var detail of details) {
+        var item = await detail;
+        if (current !== revision) return;
+        if (!item) continue;
+        list.appendChild(renderResult(item));
+        if (!list.parentNode) {
+          result.appendChild(list);
+          wrapper.classList.add("hasresult");
+        }
+      }
+      if (details.length && !list.childElementCount) throw new Error("Search results unavailable");
+      wrapper.classList.toggle("noresult", !details.length);
     } catch (error) {
       if (current === revision) {
-        result.setAttribute("aria-busy", "false");
         result.innerHTML = '<p class="search-dev-notice">暂时无法搜索，请稍后重试。</p>';
       }
-      return;
+    } finally {
+      if (current === revision) result.setAttribute("aria-busy", "false");
+    }
+  }
+
+  function renderResult(item) {
+    var li = document.createElement("li");
+    var a = document.createElement("a");
+    a.href = item.url;
+
+    var span = document.createElement("span");
+    span.className = "search-result-title";
+    span.textContent = item.meta.title || "Untitled";
+    a.appendChild(span);
+
+    if (item.excerpt) {
+      var para = document.createElement("p");
+      para.className = "search-result-content";
+      para.innerHTML = item.excerpt;
+      a.appendChild(para);
     }
 
-    if (current !== revision) return;
-    result.setAttribute("aria-busy", "false");
-    wrapper.classList.toggle("noresult", !items.length);
-    wrapper.classList.toggle("hasresult", Boolean(items.length));
-    if (!items.length) return;
-
-    var ul = document.createElement("ul");
-    ul.className = "search-result-list";
-
-    items.forEach(function (item) {
-      var li = document.createElement("li");
-      var a = document.createElement("a");
-      a.href = item.url;
-
-      var span = document.createElement("span");
-      span.className = "search-result-title";
-      span.textContent = item.meta.title || "Untitled";
-      a.appendChild(span);
-
-      if (item.excerpt) {
-        var para = document.createElement("p");
-        para.className = "search-result-content";
-        para.innerHTML = item.excerpt;
-        a.appendChild(para);
-      }
-
-      li.appendChild(a);
-      ul.appendChild(li);
-    });
-
-    result.appendChild(ul);
+    li.appendChild(a);
+    return li;
   }
 
   input.addEventListener("focus", function () { loadPagefind().catch(function () {}); });
