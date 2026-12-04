@@ -1,0 +1,20 @@
+{
+  "headers": [
+    {
+      "source": "/",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=120" }]
+    },
+    {
+      "source": "/:year/:month/:day/:slug/",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=120" }]
+    },
+    {
+      "source": "/pagefind/pagefind.js",
+      "headers": [{ "key": "Cache-Control", "value": "public, no-cache" }]
+    },
+    {
+      "source": "/pagefind/pagefind-entry.json",
+      "headers": [{ "key": "Cache-Control", "value": "public, no-cache" }]
+    }
+  ]
+}

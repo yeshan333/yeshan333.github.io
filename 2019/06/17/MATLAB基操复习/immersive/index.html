@@ -37,7 +37,8 @@
 
   function loadPagefind() {
     if (!initialization) {
-      initialization = import("/pagefind/pagefind.js").then(async function (pagefind) {
+      // Give browsers that cached the old EdgeOne response a fresh module URL.
+      initialization = import("/pagefind/pagefind.js?v=2").then(async function (pagefind) {
         await pagefind.init();
         return pagefind;
       }).catch(function (error) {
