@@ -9,11 +9,11 @@
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=120" }]
     },
     {
-      "source": "/pagefind/pagefind.js",
+      "source": "/pagefind/pagefind.js*",
       "headers": [{ "key": "Cache-Control", "value": "public, no-cache" }]
     },
     {
-      "source": "/pagefind/pagefind-entry.json",
+      "source": "/pagefind/pagefind-entry.json*",
       "headers": [{ "key": "Cache-Control", "value": "public, no-cache" }]
     }
   ]
