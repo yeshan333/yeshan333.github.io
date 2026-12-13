@@ -15,21 +15,9 @@ clipboard.on('error', function(e) {
     $("#tip1").text("不知道为啥复制失败了");
     $("#tip2").text("你可以手动复制框内的文本");
 });
-// 通过正则表达式获取链接中的参数
-function getQuery(name) {
-    var reg = new RegExp('(^|&)' + name + '=([^&]*)(&|$)', 'i');
-    var r = window.location.search.substr(1).match(reg);
-    if (r != null) {
-        return r[2];
-    }
-    return null;
-}
-// 不使用window.location.host，以保证在本地也可用
-function getHostname() {
-    url = window.location.href;
-    hostname = url.split("?");
-    return hostname[0];
-}
+var hostname = window.location.origin + window.location.pathname;
+var typingTimer;
+var navigationTimer;
 // 延迟递归完成文本数输入
 function addSearchText(text, time) {
     text = String(text);
@@ -41,12 +29,13 @@ function addSearchText(text, time) {
         return; // 递归结束
     }
     // 递归循环写入
-    func = "addSearchText('" + text + "', " + time + ");"
-    setTimeout(func, time);
+    typingTimer = setTimeout(addSearchText, time, text, time);
 }
 // 重置页面状态为无输入无动画状态
 function gotoBeginStatus() {
     mouse_obj = $("#fake-mouse");
+    clearTimeout(typingTimer);
+    clearTimeout(navigationTimer);
     mouse_obj.stop(true);
     mouse_obj.css("display", "none");
     $("#tip1").text("我帮您教他如何使用百度搜索");
@@ -54,7 +43,9 @@ function gotoBeginStatus() {
     $("#link").css("display", "none");
 }
 // 用户点击输入框时终止所有动画
-$("#search-input").click(function() {
+$("#search-input").on("keydown", function(event) {
+    if (event.key === "Enter" && !event.originalEvent.isComposing) $("#search-button").click();
+}).on("click input", function() {
     gotoBeginStatus(); // 重置页面状态
 });
 // “百度一下”按钮按下事件
@@ -83,16 +74,8 @@ $("#search-button").click(function() {
 });
 // 主要业务逻辑
 $(document).ready(function() {
-    hostname = getHostname(); // 获取页面域名或地址
-    query = getQuery("q"); // 试图获取查询参数
-    if (query == null) {
-        // 没有参数输入，中断处理
-        return;
-    }
-    query = decodeURIComponent(query); // 对查询的内容进行URL解码
-    query = query.trim(); // 删除可能很奇怪的空白字符
-    console.log("输入内容")
-    console.log(query)
+    var query = new URLSearchParams(window.location.search).get("q")?.trim();
+    if (!query) return;
     if (query.length !== 0) {
         // 参数不为空时呈现动态
         // 更新输入框与提示框内容
@@ -126,7 +109,7 @@ $(document).ready(function() {
         // 从输入框位置移动至按钮
         mouse_obj.animate({
             "top": button_offest.top + 10,
-            "left": button_offest.left + 90
+            "left": button_offest.left + 45
         }, 2000, "swing", function() {
             $("#search-button").addClass("wb-click");
             $("#tip2").text("然后就能找到你想要的答案啦");
@@ -134,7 +117,7 @@ $(document).ready(function() {
             navigate += encodeURIComponent(query);
             console.log("百度一下")
             console.log(navigate);
-            setTimeout(function() {
+            navigationTimer = setTimeout(function() {
                 window.location.href = navigate;
             }, 1500);
         });

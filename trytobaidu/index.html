@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<html lang="zh-CN"><head>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         
         <meta content="让我帮你百度一下吧。献给所有喜欢问他人问题而不是自己去搜索的人，知识的获取是需要脚踏实地去探索的。" name="description">
         <meta content="让我帮你百度一下, 百度一下，百度, 伸手党福利" name="keywords">
-        <link href="https://ssmath.github.io/medias/logo.png" rel="icon" type="image/x-icon">
+        <link href="/trytobaidu/img/favicon.ico" rel="icon" type="image/x-icon">
         <title>
             百度一下，你就知道
         </title>
@@ -14,12 +16,12 @@
         <div class="wb-header" id="header">
             <span>
                 你可能
-                <img id="logo" src="/trytobaidu/index_files/bd_logo.png">
+                <img id="logo" alt="百度" src="/trytobaidu/index_files/bd_logo.png">
                 就能知道
             </span>
         </div>
         <div class="wb-search" id="search">
-            <input autofocus="autofocus" id="search-input" type="text">
+            <input aria-label="搜索内容" id="search-input" type="text">
             <button id="search-button">
                 百度一下
             </button>
@@ -32,7 +34,7 @@
                 将问题输入后点击"百度一下"
             </span>
             <div class="wb-link" id="link">
-                <input id="tip-input" readonly="readonly" type="text">
+                <input id="tip-input" aria-label="生成的链接" readonly="readonly" type="text">
                 <button class="copy" data-clipboard-target="#tip-input" id="tip-button">
                     复制链接
                 </button>
@@ -48,7 +50,7 @@
                 CopyRight © 2019
             </span>
         </div>
-        <img class="wb-mouse" id="fake-mouse" src="/trytobaidu/index_files/mouse.png">
+        <img class="wb-mouse" id="fake-mouse" alt="" src="/trytobaidu/index_files/mouse.png">
     
     <script src="/trytobaidu/index_files/jquery-2.1.1.min.js">
     </script>

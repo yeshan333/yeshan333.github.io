@@ -1,7 +1,9 @@
-<html>
+<!doctype html>
+<html lang="zh-CN">
 	<head>
 
 	<meta http-equiv="Content-Type" content="text/html;charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>我的简历</title>
 	<style>
 	code[class*="language-"],pre[class*="language-"]{color:black;background:none;text-shadow:0 1px white;font-family:Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.5;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}pre[class*="language-"]::-moz-selection,pre[class*="language-"] ::-moz-selection,code[class*="language-"]::-moz-selection,code[class*="language-"] ::-moz-selection{text-shadow:none;background:#b3d4fc}pre[class*="language-"]::selection,pre[class*="language-"] ::selection,code[class*="language-"]::selection,code[class*="language-"] ::selection{text-shadow:none;background:#b3d4fc}@media print{code[class*="language-"],pre[class*="language-"]{text-shadow:none}}pre[class*="language-"]{padding:1em;margin:0.5em 0;overflow:auto}:not(pre) > code[class*="language-"],pre[class*="language-"]{background:#f5f2f0}:not(pre) > code[class*="language-"]{padding:0.1em;border-radius:0.3em;white-space:normal}.token.cdata,.token.comment,.token.doctype,.token.prolog{color:slategray}.token.punctuation{color:#999}.namespace{opacity:0.7}.token.boolean,.token.constant,.token.deleted,.token.number,.token.property,.token.symbol,.token.tag{color:#905}.token.attr-name,.token.builtin,.token.char,.token.inserted,.token.selector,.token.string{color:#690}.language-css .token.string,.style .token.string,.token.entity,.token.operator,.token.url{color:#a67f59;background:hsla(0, 0%, 100%, .5)}.token.atrule,.token.attr-value,.token.keyword{color:#07a}.token.function{color:#DD4A68}.token.important,.token.regex,.token.variable{color:#e90}.token.bold,.token.important{font-weight:bold}.token.italic{font-style:italic}.token.entity{cursor:help}
@@ -11,25 +13,51 @@
 		body{height:726px;overflow: hidden;}
 		a:default{color:aliceblue}
 	</style>
+    <style>
+      body { margin: 0; min-height: 100vh; }
+      #skip { position: fixed; top: 12px; right: 12px; padding: 10px 16px; z-index: 1; cursor: pointer; }
+      #sourceBoard, #drawBoard { max-width: calc(100% - 16px); white-space: pre-wrap; overflow-wrap: anywhere; }
+      @media (max-width: 1480px) {
+        body { height: auto; overflow: auto; }
+        #sourceBoard, #drawBoard {
+          position: static; float: none; margin: 12px auto; transform: none;
+          box-sizing: border-box; padding: 12px; width: min(860px, 100% - 24px);
+        }
+        #sourceBoard { height: 40vh; }
+        #drawBoard { height: auto; }
+      }
+      body.finished { height: auto; overflow: auto; }
+      .finished #sourceBoard, .finished #skip { display: none; }
+      .finished #drawBoard {
+        display: block; position: static; float: none; box-sizing: border-box;
+        margin: auto; width: min(860px, 100%); height: auto; padding: 16px;
+        font: 16px/1.7 system-ui, sans-serif; color: #213444; background: white;
+        white-space: normal; overflow-wrap: anywhere;
+      }
+      .finished #drawBoard img { max-width: 100%; }
+    </style>
 </head>
 <body>
-	
-
-
-
-
-<pre id="sourceBoard"  class="language-css">
-
-</pre>
-
-	
-
-
-	
-	
-	<script src="resume_1/js/marked.min.js"></script>
-	<script src="resume_1/js/jquery.js"></script>
-	<script src="resume_1/js/main.min.js"></script>
-	<script src="resume_1/js/prism.js"></script>
+    <button id="skip" type="button">跳过动画</button>
+    <pre id="sourceBoard" class="language-css"></pre>
+    <script src="./js/marked.min.js"></script>
+    <script src="./js/jquery.js"></script>
+    <script src="./js/prism.js"></script>
+    <script src="./js/main.min.js"></script>
+    <script>
+      function showResume() {
+        clearInterval(controller);
+        $('#sourceBoard, #drawBoard').stop(true);
+        document.getElementById('drawBoard')?.remove();
+        styleTag.textContent = '';
+        document.body.classList.add('finished');
+        const article = document.createElement('article');
+        article.id = 'drawBoard';
+        article.innerHTML = marked(resume);
+        document.body.appendChild(article);
+      }
+      document.getElementById('skip').addEventListener('click', showResume);
+      if (matchMedia('(max-width: 667px), (prefers-reduced-motion: reduce)').matches) showResume();
+    </script>
 </body>
 </html>

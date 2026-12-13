@@ -104,3 +104,15 @@ html, body {
     background: #3075dc !important;
     box-shadow: inset 1px 1px 5px #2964bb !important;
 }
+@media (max-width: 810px) {
+    html, body { min-width: 0; }
+    body { padding: 0 12px; }
+    .wb-header { margin-top: 12vh; }
+    .wb-header span { font-size: clamp(14px, 4vw, 20px); }
+    .wb-header img { width: 44%; height: auto; }
+    .wb-search, .wb-tip, .wb-footer { margin-top: 40px; }
+    .wb-search input, .wb-tip input { box-sizing: border-box; width: calc(100% - 100px); height: 44px; }
+    .wb-search button, .wb-tip button { height: 44px; }
+    .wb-tip span { font-size: 16px; }
+    .wb-footer { padding: 16px 0; }
+}
