@@ -1,0 +1,1 @@
+import{t as e}from"./preload-helper.DygEbaNj.js";async function t(){if(!document.querySelector(`figure.code-window:not([data-code-ready])`))return;let{initCodeBlocks:t}=await e(async()=>{let{initCodeBlocks:e}=await import(`./code-blocks.CB2sNNma.js`);return{initCodeBlocks:e}},[]);t()}t(),document.addEventListener(`astro:page-load`,t);
