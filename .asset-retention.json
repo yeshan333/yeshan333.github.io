@@ -71,7 +71,7 @@
     "_astro/RuntimeScripts.astro_astro_type_script_index_0_lang.DBlY0YoG.js",
     "_astro/TldrawEditor.CEFgaaye.js",
     "_astro/VllmInferenceEngineFlows.CT1-CLbD.js",
-    "_astro/WeeklyShelf.astro_astro_type_script_index_0_lang.C8U6AxsD.js",
+    "_astro/WeeklyShelf.astro_astro_type_script_index_0_lang.BnQLGntN.js",
     "_astro/_..CGvc41yp.css",
     "_astro/avatar.D2a0gdSt_1zsuUN.webp",
     "_astro/client.FasGtEyh.js",
@@ -89,7 +89,7 @@
     "_astro/react-dom.c_sf7UW_.js",
     "_astro/react.B54jxNxs.js",
     "_astro/rolldown-runtime.XKyaHtl9.js",
-    "_astro/shelf.B2pqGn4n.js",
+    "_astro/shelf.DjM0v68V.js",
     "_astro/style.B4HUJoCZ.css",
     "_astro/style.HDk3_3sn.js",
     "_astro/useStepPlayer.CcPOfWNa.css",
@@ -2382,6 +2382,8 @@
   ],
   "retired": {
     "_astro/Navbar.DazAINbd.css": 1797148014970,
-    "_astro/BaseLayout.B_WvmaF7.css": 1797148014970
+    "_astro/BaseLayout.B_WvmaF7.css": 1797148014970,
+    "_astro/WeeklyShelf.astro_astro_type_script_index_0_lang.C8U6AxsD.js": 1797237792379,
+    "_astro/shelf.B2pqGn4n.js": 1797237792379
   }
 }
