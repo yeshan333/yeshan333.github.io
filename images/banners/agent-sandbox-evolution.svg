@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 1600 500" width="1600" height="500" role="img" aria-labelledby="title desc">
+  <title id="title">从容器到 Agent Sandbox</title>
+  <desc id="desc">一份青色的工作区快照通过两条线路分出蓝色与琥珀色的独立执行环境。</desc>
+  <defs>
+    <linearGradient id="night" x2="1" y2=".2">
+      <stop stop-color="#081328"/>
+      <stop offset=".52" stop-color="#0a2b43"/>
+      <stop offset="1" stop-color="#111a36"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#21f5da" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#127283" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x2=".15" y2="1">
+      <stop stop-color="#fff" stop-opacity=".45"/>
+      <stop offset=".2" stop-color="#fff" stop-opacity=".05"/>
+      <stop offset=".6" stop-color="#072644" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#07152c" stop-opacity=".68"/>
+    </linearGradient>
+    <linearGradient id="shine" x2=".94" y2=".34">
+      <stop stop-color="#fff" stop-opacity=".5"/>
+      <stop offset=".19" stop-color="#fff" stop-opacity=".08"/>
+      <stop offset=".72" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".42"/>
+    </linearGradient>
+    <linearGradient id="trace" x2="1" y2="0">
+      <stop stop-color="#3586f9" stop-opacity=".12"/>
+      <stop offset=".35" stop-color="#63bdff"/>
+      <stop offset=".58" stop-color="#61ffed"/>
+      <stop offset=".83" stop-color="#ffbd63"/>
+      <stop offset="1" stop-color="#ffae46" stop-opacity=".15"/>
+    </linearGradient>
+    <pattern id="grid" width="128" height="64" patternUnits="userSpaceOnUse">
+      <path d="M0 32 64 0l64 32-64 32Z" stroke="#77cadf" stroke-opacity=".16" fill="none"/>
+      <circle cx="64" cy="0" r="2" fill="#85d2ec" fill-opacity=".55"/>
+      <circle cy="32" r="2" fill="#85d2ec" fill-opacity=".55"/>
+    </pattern>
+    <pattern id="ribs" width="9" height="8" patternUnits="userSpaceOnUse">
+      <path stroke="#000" opacity=".5" stroke-width="4" d="M3 0v8"/>
+    </pattern>
+    <filter id="bloom" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+
+    <!-- All tiles use the same perspective and inherit their branch colour. -->
+    <path id="diamond" d="M-133-6-12-65Q0-71 12-65L133-6Q145 0 133 6L12 65Q0 71-12 65L-133 6Q-145 0-133-6Z"/>
+    <g id="plate" stroke-linejoin="round">
+      <path d="M-139 0v17q0 4 6 7l121 59q12 6 24 0l121-59q6-3 6-7V0L0 60Z"
+            stroke="currentColor" stroke-width="2" fill="#071930"/>
+      <path d="m0 62 139-62v17q0 4-6 7L12 83Q6 86 0 86Z" fill="currentColor" opacity=".22"/>
+      <path d="M-127 12-32 59v8l-95-47Z" fill="currentColor" opacity=".55"/>
+      <path d="M-127 12-32 59v8l-95-47Z" fill="url(#ribs)"/>
+      <path d="m20 62 57-28v9L20 71Z" fill="url(#ribs)"/>
+      <path d="m94 31 7-3m7-4 7-3m7-4 7-3" stroke="#eaffff" stroke-width="3" stroke-linecap="round"/>
+      <use xlink:href="#diamond" fill="#0b2842" stroke="currentColor" stroke-width="3"/>
+      <use xlink:href="#diamond" fill="currentColor" opacity=".2"/>
+      <use xlink:href="#diamond" fill="url(#shine)"/>
+      <use xlink:href="#diamond" transform="scale(.83)" stroke="currentColor" fill="none" opacity=".9" stroke-width="2"/>
+    </g>
+    <g id="unit">
+      <ellipse cy="95" rx="165" ry="77" fill="#000b1e" opacity=".52" filter="url(#bloom)"/>
+      <use xlink:href="#plate" y="63"/>
+      <use xlink:href="#diamond" fill="currentColor" y="56" filter="url(#bloom)"/>
+      <use xlink:href="#plate" y="27"/>
+      <use xlink:href="#diamond" fill="currentColor" y="23" filter="url(#bloom)"/>
+      <use xlink:href="#plate"/>
+      <use xlink:href="#diamond" transform="scale(.69)" fill="currentColor" filter="url(#bloom)"/>
+      <!-- Transparent isolation boundary and the suspended core. -->
+      <g stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
+        <path d="M-97-119 0-167l97 48V-6L0 42-97-6Z" fill="currentColor" fill-opacity=".16"/>
+        <path d="M-97-6 0-54 97-6M0-54v-113" stroke-dasharray="5 6" opacity=".68" fill="none"/>
+        <path d="M-97-119 0-71 97-119V-6L0 42-97-6Z" fill="url(#glass)"/>
+        <path d="M-97-119 0-71 97-119 0-167Z" fill="currentColor" fill-opacity=".3"/>
+        <path d="M-97-119 0-71 97-119 0-167Z" fill="url(#shine)" stroke="#efffff" stroke-width="2"/>
+        <path d="M-74-119 0-82 74-119 0-156Z" fill="none" stroke-width="1.5"/>
+      </g>
+      <path d="M-48-75 0-99 48-75v53L0 2-48-22Z" fill="currentColor" filter="url(#bloom)"/>
+      <g stroke="#efffff" stroke-width="1.8" stroke-linejoin="round">
+        <path d="M-46-76 0-99 46-76v49L0-4-46-27Z" fill="currentColor"/>
+        <path d="M-46-76 0-53 46-76 0-99Z" fill="#fff" fill-opacity=".7"/>
+        <path d="M46-76 0-53v49l46-23Z" fill="#082342" fill-opacity=".44"/>
+      </g>
+      <path d="M-97-119 0-71 97-119V-6L0 42-97-6Z" fill="url(#shine)"/>
+      <path d="M-97-99v-20l21 10m152 0 21-10v20M0-71V42m-97-64v16l20 10M77 4l20-10v-16"
+            stroke="#fff" stroke-width="3" fill="none"/>
+      <path d="M-85-85v53m12-35v22M77-30v-17" stroke="currentColor" stroke-width="3" opacity=".8"/>
+    </g>
+    <g id="port" stroke="currentColor" fill="#0c1a30" stroke-width="3">
+      <circle r="10"/>
+      <circle r="4" fill="currentColor" stroke="none"/>
+    </g>
+    <path id="routes" d="M-60 342 280 172h107l163 81h170l173-86h114l176 88h108l199-99h142
+        M-50 368 201 243h136l143 71h240l178-89h126l173 86h133l196-98h120
+        M143 520l249-124h125l179-90M1138 281l192 96h70l227-113
+        M1087 310l189 95h131l230 115"/>
+  </defs>
+
+  <rect width="1600" height="500" fill="url(#night)"/>
+  <ellipse cx="934" cy="214" rx="590" ry="412" fill="url(#halo)"/>
+  <rect width="1600" height="500" fill="url(#grid)"/>
+  <g fill="none" stroke="url(#trace)" stroke-linejoin="round">
+    <use xlink:href="#routes" stroke-width="8" filter="url(#bloom)"/>
+    <use xlink:href="#routes" stroke-width="3"/>
+    <use xlink:href="#routes" stroke-width="1.5" transform="translate(0 11)" opacity=".7"/>
+    <path d="M-20 148h183l170 85h135m-94-266 422 211M520-14l354 177M991 165l205-103h145l168-84
+             M1471 350l207-104M0 483l420-210M1281 90l276-138" stroke-width="2" stroke-dasharray="8 9"/>
+  </g>
+  <g color="#63beff">
+    <use xlink:href="#port" x="280" y="172"/>
+    <use xlink:href="#port" x="337" y="243"/>
+    <use xlink:href="#port" x="720" y="253"/>
+    <use xlink:href="#unit" transform="translate(536 175) scale(.64)"/>
+  </g>
+  <g color="#ffb35e">
+    <use xlink:href="#port" x="1197" y="311"/>
+    <use xlink:href="#port" x="1490" y="156"/>
+    <use xlink:href="#port" x="1526" y="213"/>
+    <use xlink:href="#unit" transform="translate(1338 177) scale(.72)"/>
+  </g>
+  <use xlink:href="#unit" transform="translate(937 191) scale(1.01)" color="#53ffe4"/>
+</svg>
