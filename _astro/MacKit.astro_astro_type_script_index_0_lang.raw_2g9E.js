@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["_astro/controls.Cmf8tMCa.js","_astro/preload-helper.DygEbaNj.js"])))=>i.map(i=>d[i]);
+import{t as e}from"./preload-helper.DygEbaNj.js";var t=document.querySelector(`#mac-kit`);t&&typeof t.showModal==`function`&&e(async()=>{let{mount:e}=await import(`./controls.Cmf8tMCa.js`);return{mount:e}},__vite__mapDeps([0,1])).then(({mount:e})=>e(t));
